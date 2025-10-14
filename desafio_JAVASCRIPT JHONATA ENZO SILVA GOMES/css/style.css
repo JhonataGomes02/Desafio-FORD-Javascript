@@ -27,7 +27,13 @@ div#carousel {
 div#carousel img {
     max-width: 100%;
     max-height: 100%;
-    object-fit: contain; 
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+div#carousel.fading img {
+    opacity: 0.5;
 }
 
 div#carousel-title a {
@@ -157,4 +163,44 @@ button {
     color: #fff;
     border: 0px;
     border-radius: 10px;
+}
+.carousel-container {
+    position: center;
+    width: 100%;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+}
+
+.carousel-arrow {
+    cursor: pointer;
+    position: absolute; 
+    top: 50%;
+    transform: translateY(-50%); 
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: background-color 0.6s ease;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.carousel-arrow.prev {
+    left: 0; 
+    right: auto; 
+    border-radius: 0 3px 3px 0;
+}
+
+.carousel-arrow.next {
+    right: 0; 
+    left: auto; 
+    border-radius: 3px 0 0 3px;
+}
+
+.carousel-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.8);
 }
