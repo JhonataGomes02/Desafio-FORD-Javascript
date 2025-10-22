@@ -33,7 +33,7 @@ div#carousel img {
 }
 
 div#carousel.fading img {
-    opacity: 0.5;
+    opacity: 0;
 }
 
 div#carousel-title a {
@@ -203,4 +203,10 @@ button {
 
 .carousel-arrow:hover {
     background-color: rgba(0, 0, 0, 0.8);
+}
+
+textarea.fordform {
+    height: 100px; 
+    resize: vertical; 
+    padding-top: 10px;
 }

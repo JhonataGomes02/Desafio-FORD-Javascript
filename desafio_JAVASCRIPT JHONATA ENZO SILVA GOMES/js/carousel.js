@@ -36,30 +36,26 @@ class Carousel {
         this.displaySlide(carouselArr);
         this.resetTimer();
     }
-    
+
     static displaySlide(arr) {
         const carouselDiv = document.getElementById('carousel');
         const titleDiv = document.getElementById('carousel-title');
-
         if (!carouselDiv || !titleDiv) {
             console.error("Elementos do carrossel não encontrados.");
             clearInterval(this.intervalId);
             return;
         }
-
         carouselDiv.classList.add('fading');
-
         setTimeout(() => {
             const imageHtml = `<a href="${arr[this.currentImageIndex].url}"><img src="img/${arr[this.currentImageIndex].image}" /></a>`;
             const titleHtml = `<a href="${arr[this.currentImageIndex].url}">${arr[this.currentImageIndex].title}</a>`;
-            
             carouselDiv.innerHTML = imageHtml;
             titleDiv.innerHTML = titleHtml;
-
-            carouselDiv.classList.remove('fading');
-        }, 500); 
+            setTimeout(() => {
+                carouselDiv.classList.remove('fading');
+            }, 10); 
+        }, 500);
     }
-
     static Start(arr) {
         this.displaySlide(arr); 
         this.intervalId = setInterval(() => {
